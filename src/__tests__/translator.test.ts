@@ -88,7 +88,7 @@ describe('Translator', () => {
 
       expect(result).toBe(expectedTranslation);
       expect(mockOpenAI.responses.parse).toHaveBeenCalledWith({
-        model: 'gpt-4.1',
+        model: 'gpt-6.1-terra',
         input: [
           {
             role: 'system',
@@ -99,6 +99,9 @@ describe('Translator', () => {
             content: '###Hello###\n\nDescription: A greeting',
           },
         ],
+        reasoning: {
+          effort: 'none',
+        },
         text: expect.objectContaining({
           format: expect.objectContaining({
             name: 'translation',
@@ -117,7 +120,7 @@ describe('Translator', () => {
 
       expect(result).toBe(expectedTranslation);
       expect(mockOpenAI.responses.parse).toHaveBeenCalledWith({
-        model: 'gpt-4.1',
+        model: 'gpt-6.1-terra',
         input: [
           {
             role: 'system',
@@ -128,6 +131,9 @@ describe('Translator', () => {
             content: '###Hello###',
           },
         ],
+        reasoning: {
+          effort: 'none',
+        },
         text: expect.objectContaining({
           format: expect.objectContaining({
             name: 'translation',
@@ -187,7 +193,7 @@ describe('Translator', () => {
       expect(result.size).toBe(2);
 
       expect(mockOpenAI.responses.parse).toHaveBeenCalledWith({
-        model: 'gpt-4.1',
+        model: 'gpt-6.1-terra',
         input: [
           {
             role: 'system',
@@ -198,6 +204,9 @@ describe('Translator', () => {
             content: expect.stringContaining('###hello###\nHello\nDescription: A greeting'),
           },
         ],
+        reasoning: {
+          effort: 'none',
+        },
         text: expect.objectContaining({
           format: expect.objectContaining({
             name: 'batch_translation',

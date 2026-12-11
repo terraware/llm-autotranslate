@@ -131,7 +131,7 @@ export class Translator {
     }
 
     const response = await this.openai.responses.parse({
-      model: 'gpt-4.1',
+      model: 'gpt-6.1-terra',
       input: [
         {
           role: 'system',
@@ -142,6 +142,9 @@ export class Translator {
           content: prompt,
         },
       ],
+      reasoning: {
+        effort: 'none',
+      },
       text: {
         format: zodTextFormat(TranslationResponse, 'translation'),
       },
@@ -175,7 +178,7 @@ export class Translator {
     const prompt = promptParts.join('\n');
 
     const response = await this.openai.responses.parse({
-      model: 'gpt-4.1',
+      model: 'gpt-6.1-terra',
       input: [
         {
           role: 'system',
@@ -186,6 +189,9 @@ export class Translator {
           content: prompt,
         },
       ],
+      reasoning: {
+        effort: 'none',
+      },
       text: {
         format: zodTextFormat(BatchTranslationResponse, 'batch_translation'),
       },

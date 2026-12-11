@@ -26,7 +26,7 @@
     "csv-parser": "^3.0.0",
     "csv-writer": "^1.6.0",
     "dotenv": "^17.2.1",
-    "openai": "^5.12.1",
+    "openai": "^7.73.0",
     "xxhashjs": "^0.2.2",
     "zod": "^3.22.4"
   },
